@@ -1,0 +1,26 @@
+{
+  "name": "on_push",
+  "description": "Triggered on push to any branch.",
+  "trigger": {
+    "event": "push",
+    "branches": ["main", "develop", "feature/**", "fix/**"]
+  },
+  "pipeline": [
+    {
+      "step": "lint_check",
+      "description": "Run linting and formatting checks"
+    },
+    {
+      "step": "run_tests",
+      "agent": "testing-agent",
+      "description": "Execute full test suite",
+      "depends_on": ["lint_check"]
+    },
+    {
+      "step": "security_scan",
+      "agent": "security-agent",
+      "description": "Run dependency vulnerability scan",
+      "depends_on": []
+    }
+  ]
+}

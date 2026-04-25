@@ -1,0 +1,27 @@
+agents:
+  backend-agent:
+    file: agents/backend/backend.agent.md
+    config: agents/backend/config.yaml
+    tools: agents/backend/tools.yaml
+    enabled: true
+
+  frontend-agent:
+    file: agents/frontend/frontend.agent.md
+    enabled: true
+
+  security-agent:
+    file: agents/security/security.agent.md
+    enabled: true
+    required: true  # always runs on PRs
+
+  testing-agent:
+    file: agents/testing/testing.agent.md
+    enabled: true
+
+  orchestrator-agent:
+    file: agents/orchestration/orchestrator.agent.md
+    enabled: true
+
+  task-decomposer-agent:
+    file: agents/orchestration/task-decomposer.agent.md
+    enabled: true

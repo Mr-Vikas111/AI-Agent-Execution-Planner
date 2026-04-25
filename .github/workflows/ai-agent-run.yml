@@ -1,0 +1,60 @@
+name: AI Agent Run
+
+on:
+  issues:
+    types: [opened, labeled]
+  pull_request:
+    types: [opened, reopened, synchronize]
+  workflow_dispatch:
+    inputs:
+      goal:
+        description: "High-level goal for the AI orchestrator"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+
+jobs:
+  orchestrate:
+    name: Run AI Orchestrator
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Bootstrap environment
+        run: bash .github/scripts/bootstrap.sh
+
+      - name: Determine goal
+        id: goal
+        run: |
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            echo "goal=${{ github.event.inputs.goal }}" >> "$GITHUB_OUTPUT"
+          elif [[ "${{ github.event_name }}" == "issues" ]]; then
+            echo "goal=Triage and implement: ${{ github.event.issue.title }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "goal=Review and test PR: ${{ github.event.pull_request.title }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run orchestrator
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python .github/scripts/run_local.py --goal "${{ steps.goal.outputs.goal }}"

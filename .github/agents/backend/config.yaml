@@ -1,0 +1,22 @@
+runtime:
+  model: gpt-4o
+  temperature: 0.2
+  max_tokens: 4096
+  timeout_seconds: 120
+
+context:
+  include_files:
+    - instructions/backend.instructions.md
+    - instructions/coding-standards.instructions.md
+    - instructions/api-guidelines.instructions.md
+    - instructions/database.instructions.md
+  max_context_files: 20
+
+memory:
+  short_term: true
+  long_term: true
+  vector_store: false
+
+retry:
+  max_attempts: 3
+  backoff_seconds: 5

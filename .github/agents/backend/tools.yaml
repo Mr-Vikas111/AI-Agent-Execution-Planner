@@ -1,0 +1,24 @@
+allowed_tools:
+  - name: write_file
+    path: tools/code/write_file.py
+    description: Write a new source file to the repository
+
+  - name: modify_file
+    path: tools/code/modify_file.py
+    description: Edit an existing source file
+
+  - name: run_tests
+    path: tools/testing/run_tests.py
+    description: Execute pytest for the backend
+
+  - name: run_migration
+    path: tools/db/run_migration.py
+    description: Apply or generate Alembic migrations
+
+  - name: comment_on_issue
+    path: tools/github/comment_on_issue.py
+    description: Post a comment on a GitHub issue or PR
+
+denied_tools:
+  - create_pr         # orchestrator only
+  - delete_file       # requires human confirmation

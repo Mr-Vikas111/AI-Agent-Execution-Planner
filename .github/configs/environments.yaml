@@ -1,0 +1,24 @@
+environments:
+  local:
+    database_url: postgresql+asyncpg://postgres:postgres@localhost:5432/dev
+    redis_url: redis://localhost:6379/0
+    debug: true
+    log_level: DEBUG
+
+  ci:
+    database_url: postgresql+asyncpg://test:test@localhost:5432/test
+    redis_url: redis://localhost:6379/0
+    debug: false
+    log_level: INFO
+
+  staging:
+    database_url: "${DATABASE_URL}"
+    redis_url: "${REDIS_URL}"
+    debug: false
+    log_level: INFO
+
+  production:
+    database_url: "${DATABASE_URL}"
+    redis_url: "${REDIS_URL}"
+    debug: false
+    log_level: WARNING

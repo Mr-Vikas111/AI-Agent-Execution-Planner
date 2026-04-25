@@ -1,0 +1,27 @@
+{
+  "name": "on_pr_open",
+  "description": "Triggered when a pull request is opened or reopened.",
+  "trigger": {
+    "event": "pull_request",
+    "actions": ["opened", "reopened"]
+  },
+  "pipeline": [
+    {
+      "step": "security_review",
+      "agent": "security-agent",
+      "description": "Run OWASP security review on changed files"
+    },
+    {
+      "step": "test_generation",
+      "agent": "testing-agent",
+      "description": "Generate or update tests for changed modules",
+      "depends_on": []
+    },
+    {
+      "step": "post_summary",
+      "agent": "orchestrator-agent",
+      "description": "Post a review summary comment on the PR",
+      "depends_on": ["security_review", "test_generation"]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+permissions:
+  # Controls which agents can invoke which tools
+
+  backend-agent:
+    allow:
+      - write_file
+      - modify_file
+      - run_tests
+      - run_migration
+      - comment_on_issue
+    deny:
+      - create_pr
+      - delete_file
+
+  frontend-agent:
+    allow:
+      - write_file
+      - modify_file
+      - run_tests
+    deny:
+      - run_migration
+      - create_pr
+
+  security-agent:
+    allow:
+      - comment_on_issue
+    deny:
+      - write_file
+      - modify_file
+      - run_migration
+
+  testing-agent:
+    allow:
+      - write_file
+      - modify_file
+      - run_tests
+    deny:
+      - run_migration
+      - create_pr
+
+  orchestrator-agent:
+    allow:
+      - create_pr
+      - comment_on_issue
+    deny:
+      - write_file
+      - modify_file
+      - run_migration
+
+  # Human confirmation required for these tools regardless of agent
+  require_confirmation:
+    - delete_file
+    - run_migration
+    - create_pr
+
+# Files and path patterns that NO agent may read, write, display, or embed.
+# The tool layer (write_file.py, modify_file.py) enforces this as a hard block.
+protected_paths:
+  patterns:
+    - ".env"
+    - ".env.*"
+    - "*.pem"
+    - "*.key"
+    - "*.p12"
+    - "*.pfx"
+    - "*.crt"
+    - "*.cert"
+    - "id_rsa"
+    - "id_ed25519"
+    - "id_ecdsa"
+    - "*.ppk"
+    - "*.secret"
+    - "*credentials*"
+    - ".netrc"
+  directories:
+    - ".ssh"
+    - ".aws"
+    - ".gnupg"
+  enforcement: block   # block | warn
+  on_violation: abort_and_notify_user

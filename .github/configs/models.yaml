@@ -1,0 +1,26 @@
+models:
+  default:
+    provider: openai
+    model: gpt-4o
+    temperature: 0.2
+    max_tokens: 4096
+
+  fast:
+    provider: openai
+    model: gpt-4o-mini
+    temperature: 0.1
+    max_tokens: 2048
+
+  reasoning:
+    provider: openai
+    model: o3
+    temperature: 1      # o-series models require temperature=1
+    max_tokens: 8192
+
+agent_model_assignments:
+  backend-agent: default
+  frontend-agent: default
+  security-agent: reasoning
+  testing-agent: default
+  orchestrator-agent: reasoning
+  task-decomposer-agent: reasoning

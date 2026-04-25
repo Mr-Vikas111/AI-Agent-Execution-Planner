@@ -1,0 +1,27 @@
+{
+  "name": "on_deploy",
+  "description": "Triggered after a successful deployment.",
+  "trigger": {
+    "event": "deployment_status",
+    "states": ["success"],
+    "environments": ["staging", "production"]
+  },
+  "pipeline": [
+    {
+      "step": "smoke_tests",
+      "agent": "testing-agent",
+      "description": "Run smoke tests against the deployed environment"
+    },
+    {
+      "step": "security_scan",
+      "agent": "security-agent",
+      "description": "Run post-deploy security scan",
+      "depends_on": ["smoke_tests"]
+    },
+    {
+      "step": "notify",
+      "description": "Post deployment summary to Slack and GitHub",
+      "depends_on": ["smoke_tests", "security_scan"]
+    }
+  ]
+}

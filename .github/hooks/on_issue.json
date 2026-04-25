@@ -1,0 +1,29 @@
+{
+  "name": "on_issue",
+  "description": "Triggered when an issue is opened or labeled.",
+  "trigger": {
+    "event": "issues",
+    "actions": ["opened", "labeled"],
+    "labels": ["ai-task", "bug", "feature-request"]
+  },
+  "pipeline": [
+    {
+      "step": "triage",
+      "agent": "orchestrator-agent",
+      "description": "Classify the issue and decompose into tasks"
+    },
+    {
+      "step": "post_plan",
+      "agent": "orchestrator-agent",
+      "description": "Post a task plan comment on the issue",
+      "depends_on": ["triage"]
+    },
+    {
+      "step": "execute",
+      "agent": "orchestrator-agent",
+      "description": "Execute the task plan if label is 'ai-task'",
+      "depends_on": ["post_plan"],
+      "condition": "label == 'ai-task'"
+    }
+  ]
+}
