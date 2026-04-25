@@ -67,6 +67,6 @@ jobs:
         env:
           DATABASE_URL: postgresql+asyncpg://test:test@localhost:5432/test
         run: pytest tests/ --cov=app --cov-report=xml --cov-fail-under=80
-      - uses: codecov/codecov-action@v4
+      - uses: codecov/codecov-action@v6
         with:
           files: coverage.xml
